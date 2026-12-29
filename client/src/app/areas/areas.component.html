@@ -1,0 +1,18 @@
+
+<main class="main">
+    <h1 class="main__title">{{title}}</h1>
+    <section class="main__intro">
+        <p class="main__description">Digital Accessibility liaisons have been appointed to represent each school and administrative unit at Harvard.</p>
+        <a class="main__button" href="/areas/add">Add Liaison Area</a>
+    </section>
+    <ul class="areas-list">
+        <li class="areas-list__item" *ngFor="let area of areas">
+            <a class="areas-list__item-link" routerLink="/areas/{{area.area}}">
+                <div class="areas-list__item-area">{{area.area}}</div> 
+                <div class="areas-list__item-title">{{area.name}}</div> 
+                <div class="areas-list__item-liaisons">{{getLiaisonCount(area)}} liaisons</div> 
+            </a>
+        </li>
+    </ul>
+</main>
+

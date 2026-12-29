@@ -1,0 +1,94 @@
+// Mixins
+@mixin button {
+  background: #d8e6c2;
+  border: 2px solid black;
+  color: black;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0.25rem;
+  padding: 1rem;
+  text-decoration: none;
+  transition: background 0.25s;
+  &:hover,
+  &:active {
+    background: white;
+  }
+}
+
+// Area Card
+.area-card {
+  align-items: flex-start;
+  background: white;
+  box-shadow: 1.875rem 2.5rem 0 -0.3125px #d8e6c2;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  padding: 3rem;
+  transition: box-shadow 0.25s;
+  &:hover,
+  &:active {
+    box-shadow: 1rem 1.25rem 0 -0.3125px #d8e6c2;
+  }
+  &__intro {
+    display: flex;
+    flex-direction: row;
+  }
+  &__icon {
+    max-width: 5rem;
+  }
+  &__list {
+    font-size: 1.5rem;
+    list-style: none;
+    margin: 0;
+  }
+  &__list-area {
+    font-size: 2rem;
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  &__list-name {
+    padding-bottom: 0.5rem;
+  }
+  &__liaison-list {
+    list-style: none;
+    margin: 0;
+  }
+  &__liaison-list-item {
+    border-left: 4px solid black;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+    a {
+      color: black;
+    }
+  }
+}
+
+// Area actions
+.area-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  max-width: 50rem;
+  &__edit {
+    @include button;
+  }
+  &__remove {
+    @include button;
+  }
+}
+
+// Area form
+.area-form {
+  background: white;
+  box-shadow: 1.875rem 2.5rem 0 -0.3125px #d8e6c2;
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  padding: 3rem;
+  transition: box-shadow 0.25s;
+  &:hover,
+  &:active {
+    box-shadow: 1rem 1.25rem 0 -0.3125px #d8e6c2;
+  }
+}

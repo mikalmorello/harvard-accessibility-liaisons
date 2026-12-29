@@ -1,0 +1,20 @@
+
+<main class="main">
+    <h1 class="main__title">{{title}}</h1>
+    <article class="liaison-card">
+        <img class="liaison-card__icon" src="/assets/images/team-member.svg" alt="Person icon vector illustration" />
+        <ul class="liaison-card__list">
+            <li class="liaison-card__list-name">{{liaison.name}}</li>
+            <li class="liaison-card__list-role">{{liaison.role}}</li>
+            <li class="liaison-card__list-area">
+                <a href="/areas/{{liaison.area}}">{{liaison.area}}</a>
+            </li>
+        </ul>
+    </article>
+    <div class="liaison-actions">
+        <a class="liaison-actions__edit" routerLink="/liaisons/{{getLiaisonUrlPath(liaison.name)}}/edit">Edit Liaison</a>
+        <form class="form" #form="ngForm" (ngSubmit)="removeLiaison()">
+            <button class="form__button area-actions__remove">Remove Liaison</button>
+        </form>
+    </div>
+</main>

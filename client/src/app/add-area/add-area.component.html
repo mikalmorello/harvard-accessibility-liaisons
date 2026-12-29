@@ -1,0 +1,16 @@
+<main class="main">
+    <h1 class="main__title">{{title}}</h1>
+    <form class="form area-form" #form="ngForm" (ngSubmit)="addArea()">
+      <div class="form__group" >
+        <label class="form__label" for="liaisonArea">Area</label>
+        <input class="form__input" id="liaisonArea" type="text" name="liaisonArea" placeholder="" required [(ngModel)]="area.area" />
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="liaisonAreaName">Area Name</label>
+        <input class="form__input" id="liaisonAreaName" type="text" name="liaisonAreaName" placeholder="" required [(ngModel)]="area.name"/>
+     </div>
+     <div class="form__group form__group--button">
+        <button class="form__button">Add Area</button>
+      </div>
+    </form>
+</main>

@@ -1,0 +1,79 @@
+// Mixins
+@mixin button {
+  background: #d8e6c2;
+  border: 2px solid black;
+  color: black;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0.25rem;
+  padding: 1rem;
+  text-decoration: none;
+  transition: background 0.25s;
+  &:hover,
+  &:active {
+    background: white;
+  }
+}
+
+.liaison-card {
+  align-items: flex-start;
+  background: white;
+  box-shadow: 1.875rem 2.5rem 0 -0.3125px #d8e6c2;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  padding: 3rem;
+  transition: box-shadow 0.25s;
+  &:hover,
+  &:active {
+    box-shadow: 1rem 1.25rem 0 -0.3125px #d8e6c2;
+  }
+  &__icon {
+    max-width: 3rem;
+  }
+  &__list {
+    font-size: 1.5rem;
+    list-style: none;
+    margin: 0;
+  }
+  &__list-name {
+    font-size: 2rem;
+    padding-bottom: 1rem;
+  }
+  &__list-role {
+    padding-bottom: 1rem;
+  }
+  &__list-area {
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+  }
+}
+
+// Liaison actions
+.liaison-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  max-width: 50rem;
+  &__edit {
+    @include button;
+  }
+  &__remove {
+    @include button;
+  }
+}
+
+// Liaison form
+.liaison-form {
+  background: white;
+  box-shadow: 1.875rem 2.5rem 0 -0.3125px #d8e6c2;
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  padding: 3rem;
+  transition: box-shadow 0.25s;
+  &:hover,
+  &:active {
+    box-shadow: 1rem 1.25rem 0 -0.3125px #d8e6c2;
+  }
+}

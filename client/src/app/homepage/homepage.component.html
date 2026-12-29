@@ -1,0 +1,22 @@
+<main class="main">
+    <h1 class="main__title">{{title}}</h1>
+    <section class="main__intro">
+        <p class="main__description">Manage liaisons and provide key insights into accessibility metrics across campus.</p>
+    </section>
+    <div class="metrics">
+        <article class="metrics__metric">
+            <img class="metrics__icon" src="/assets/images/building.svg" alt="Building vector illustration" />
+            <h2 class="metrics__subheader">
+                <span class="metrics__count">{{areas.length}}</span>
+                <a routerLink="areas">Liaison Areas</a>
+            </h2>
+        </article>
+        <article class="metrics__metric">
+            <img class="metrics__icon" src="/assets/images/team.svg" alt="People vector illustration" />
+            <h2 class="metrics__subheader">
+                <span class="metrics__count">{{liaisons.length}}</span>
+                <a routerLink="liaisons">Liaisons</a>
+            </h2>
+        </article>
+    </div>
+</main>

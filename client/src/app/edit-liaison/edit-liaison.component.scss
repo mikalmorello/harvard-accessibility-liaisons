@@ -1,0 +1,13 @@
+// Area form
+.liaison-form {
+  background: white;
+  box-shadow: 1.875rem 2.5rem 0 -0.3125px #d8e6c2;
+  margin-bottom: 3rem;
+  max-width: 50rem;
+  padding: 3rem;
+  transition: box-shadow 0.25s;
+  &:hover,
+  &:active {
+    box-shadow: 1rem 1.25rem 0 -0.3125px #d8e6c2;
+  }
+}

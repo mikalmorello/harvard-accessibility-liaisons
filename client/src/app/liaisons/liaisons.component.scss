@@ -1,0 +1,49 @@
+// Liaison Area Cards
+.liaisons-list {
+  list-style: none;
+  max-width: 75rem;
+  &__item {
+    background: white;
+    margin-bottom: 0.25rem;
+    transition: margin 0.25s;
+    &:hover,
+    &:active {
+      margin-left: -1rem;
+    }
+  }
+  &__item-link {
+    align-items: baseline;
+    display: flex;
+    color: black;
+    flex-direction: row;
+    padding: 1.5rem;
+    text-decoration: none;
+  }
+  &__item-name {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding-right: 1.5rem;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 10;
+    &:after {
+      background: pink;
+      content: " ";
+      height: 1.75rem;
+      left: -0.5rem;
+      position: absolute;
+      top: -0.25rem;
+      width: 3rem;
+      z-index: -1;
+    }
+  }
+  &__item-role {
+    flex-grow: 1;
+    font-size: 1.5rem;
+  }
+  &__item-area {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+  }
+}

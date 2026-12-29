@@ -1,0 +1,24 @@
+<main class="main">
+    <h1 class="main__title">{{title}}</h1>
+    <article class="area-card">
+        <div class="area-card__intro">
+            <img class="area-card__icon" src="/assets/images/building.svg" alt="Building icon vector illustration" />
+            <ul class="area-card__list">
+                <li class="area-card__list-area">{{area.area}}</li>
+                <li class="area-card__list-name">{{area.name}}</li>
+            </ul>
+        </div>
+        <h2>Liaisons ({{getLiaisonCount(area)}})</h2>
+        <ul class="area-card__liaison-list ">
+            <li class="area-card__liaison-list-item" *ngFor="let liaison of getAreaLiaisons(area)">
+                <a href="/liaisons/{{getLiaisonUrlPath(liaison.name)}}"> {{liaison.name}},  {{liaison.role}}</a>
+            </li>
+        </ul>
+    </article>
+    <div class="area-actions">
+        <a class="area-actions__edit" routerLink="/areas/{{area.area}}/edit">Edit Area</a>
+        <form class="form" #form="ngForm" (ngSubmit)="removeArea()">
+            <button class="form__button area-actions__remove">Remove Area</button>
+        </form>
+    </div>
+</main>

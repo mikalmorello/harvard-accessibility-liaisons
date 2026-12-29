@@ -1,0 +1,207 @@
+/* You can add global styles to this file, and also import other style files */
+
+//// VARIABLES
+// Fonts
+$font-stack: "Jost", sans-serif;
+
+// Colors
+$gray-dark: #474943;
+$green-dark: #d8e6c2;
+$success: #217970;
+$error: #792146;
+
+// Breakpoints
+$mobile: 420px;
+$tablet: 960px;
+$desktop: 1200px;
+
+//// MIXINS
+// Visually Hidden
+@mixin visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@mixin button {
+  background: $green-dark;
+  border: 2px solid black;
+  color: black;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0.25rem;
+  padding: 1rem;
+  text-decoration: none;
+  transition: background 0.25s;
+  &:hover,
+  &:active {
+    background: white;
+  }
+}
+
+// General
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-stack;
+  margin: 0;
+  min-height: 100vh;
+  padding: 0;
+}
+
+// Application wrapper
+app-root {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100vw;
+  @media (min-width: $desktop) {
+    flex-direction: row;
+  }
+}
+
+// Regions
+// Header
+.header {
+  background: white;
+  color: black;
+  font-family: "Karla", sans-serif;
+  transition: padding 0.25s;
+  z-index: 10;
+  @media (min-width: $desktop) {
+    height: 100vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    width: 18rem;
+  }
+  &__nav {
+    padding-top: 3rem;
+  }
+  &__list {
+    list-style: none;
+  }
+  &__list-item {
+    padding: 1rem;
+  }
+}
+
+// Header Links
+.link {
+  align-items: center;
+  display: flex;
+  text-decoration: none;
+  &__icon {
+    max-width: 3rem;
+  }
+  &__text {
+    color: black;
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding-left: 0.75rem;
+    transition: all 0.25s;
+    .link:hover &,
+    .link:active & {
+      padding-left: 0.5rem;
+    }
+  }
+}
+
+// Angular wrapper
+app-homepage,
+app-areas,
+app-area,
+app-add-area,
+app-edit-area,
+app-liaisons,
+app-liaison,
+app-add-liaison,
+app-edit-liaison {
+  flex-grow: 1;
+}
+
+// Main
+.main {
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image: url(/assets/images/main-background.svg);
+  box-shadow: inset 7px 0 9px -7px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 100vh;
+  padding: 3rem;
+  @media (min-width: $desktop) {
+    min-height: 100vh;
+  }
+  &__title {
+    font-size: 3.25rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  &__description {
+    flex-grow: 1;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    max-width: 37rem;
+    padding-right: 4rem;
+  }
+  &__intro {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  &__button {
+    @include button;
+  }
+}
+
+// Accessibility
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+// Form
+.form {
+  display: flex;
+  flex-direction: column;
+  &__group {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    @media (min-width: $desktop) {
+      flex-direction: row;
+    }
+  }
+  &__label {
+    font-size: 1.25rem;
+    font-weight: 600;
+    min-width: 8rem;
+  }
+  &__input {
+    border: 2px solid black;
+    font-size: 1.25rem;
+    min-width: 20rem;
+    padding: 0.75rem 1rem;
+  }
+  &__button {
+    @include button;
+  }
+}
