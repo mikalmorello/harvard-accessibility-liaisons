@@ -11,7 +11,7 @@
         <h2>Liaisons ({{getLiaisonCount(area)}})</h2>
         <ul class="area-card__liaison-list ">
             <li class="area-card__liaison-list-item" *ngFor="let liaison of getAreaLiaisons(area)">
-                <a href="/liaisons/{{getLiaisonUrlPath(liaison.name)}}"> {{liaison.name}},  {{liaison.role}}</a>
+                <a href="liaisons/{{getLiaisonUrlPath(liaison.name)}}"> {{liaison.name}},  {{liaison.role}}</a>
             </li>
         </ul>
     </article>
