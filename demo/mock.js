@@ -1,6 +1,12 @@
 // Demo only: answers the app's API calls in the browser with made-up data.
 (function(){
-  var KEY='liaisons-demo', Real=window.XMLHttpRequest;
+  if(window.LIVE_DATA_URL){
+    // Live: send the app's /api calls to the real server instead
+    var open=XMLHttpRequest.prototype.open, base=window.LIVE_DATA_URL.replace(/\/$/,'');
+    XMLHttpRequest.prototype.open=function(m,u){arguments[1]=String(u).replace(/^\/api\//,base+'/api/');return open.apply(this,arguments)};
+    return;
+  }
+  var KEY='liaisons-demo';
   var seed={areas:[{area:'fas',name:'Faculty of Arts and Sciences'},{area:'hbs',name:'Business School'},{area:'gse',name:'Graduate School of Education'}],
     liaisons:[{name:'Alex Sample',role:'Web Developer',area:'fas'},{name:'Jordan Example',role:'Designer',area:'fas'},{name:'Sam Placeholder',role:'Program Manager',area:'hbs'},{name:'Casey Demo',role:'Librarian',area:'gse'}]};
   function load(){try{return JSON.parse(sessionStorage.getItem(KEY))||JSON.parse(JSON.stringify(seed))}catch(e){return JSON.parse(JSON.stringify(seed))}}
